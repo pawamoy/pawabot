@@ -53,29 +53,29 @@ def _require_access(func: _F) -> _F:
     @wraps(func)
     async def wrapped(update: Update, context: ContextTypes.DEFAULT_TYPE, *args: Any, **kwargs: Any) -> Any:
         try:
-            await _check_access(update, context, func.__name__)  # ty:ignore[unresolved-attribute]
+            await _check_access(update, context, func.__name__)  # ty:ignore[missing-attribute]
         except PermissionError:
             return None
 
         return await func(update, context, *args, **kwargs)
 
-    return wrapped  # ty:ignore[invalid-return-type]
+    return wrapped  # ty:ignore[invalid-explicit-return]
 
 
 def _require_admin(func: _F) -> _F:
     @wraps(func)
     async def wrapped(update: Update, context: ContextTypes.DEFAULT_TYPE, *args: Any, **kwargs: Any) -> Any:
         try:
-            db_user = await _check_access(update, context, func.__name__)  # ty:ignore[unresolved-attribute]
+            db_user = await _check_access(update, context, func.__name__)  # ty:ignore[missing-attribute]
         except PermissionError:
             return None
 
         if not db_user.is_admin:
-            await _deny_access(update, context, func.__name__)  # ty:ignore[unresolved-attribute]
+            await _deny_access(update, context, func.__name__)  # ty:ignore[missing-attribute]
 
         return await func(update, context, *args, **kwargs)
 
-    return wrapped  # ty:ignore[invalid-return-type]
+    return wrapped  # ty:ignore[invalid-explicit-return]
 
 
 def _require_privileges(privileges: list) -> Callable[[_F], _F]:
@@ -83,18 +83,18 @@ def _require_privileges(privileges: list) -> Callable[[_F], _F]:
         @wraps(func)
         async def wrapped(update: Update, context: ContextTypes.DEFAULT_TYPE, *args: Any, **kwargs: Any) -> Any:
             try:
-                db_user = await _check_access(update, context, func.__name__)  # ty:ignore[unresolved-attribute]
+                db_user = await _check_access(update, context, func.__name__)  # ty:ignore[missing-attribute]
             except PermissionError:
                 return None
 
             # permissions check are for basic users only: skip for admins
             if not db_user.is_admin and not db_user.has_privileges(privileges):
-                await _deny_access(update, context, func.__name__)  # ty:ignore[unresolved-attribute]
+                await _deny_access(update, context, func.__name__)  # ty:ignore[missing-attribute]
                 return None
 
             return await func(update, context, *args, **kwargs)
 
-        return wrapped  # ty:ignore[invalid-return-type]
+        return wrapped  # ty:ignore[invalid-explicit-return]
 
     return decorator
 
