@@ -5,6 +5,14 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
 <!-- insertion marker -->
+## [0.2.2](https://github.com/pawamoy/pawabot/releases/tag/0.2.2) - 2026-12-21
+
+<small>[Compare with 0.2.1](https://github.com/pawamoy/pawabot/compare/0.2.1...0.2.2)</small>
+
+### Build
+
+- Increase dependencies lower bounds ([91b5734](https://github.com/pawamoy/pawabot/commit/91b5734cafaa1f6ccfb3b22c1751aa794fcabfe9) by Timothée Mazzucotelli).
+
 ## [0.2.1](https://github.com/pawamoy/pawabot/releases/tag/0.2.1) - 2026-10-06
 
 <small>[Compare with 0.2.0](https://github.com/pawamoy/pawabot/compare/0.2.0...0.2.1)</small>
