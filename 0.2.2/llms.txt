@@ -1,0 +1,11 @@
+# pawabot
+
+> My personal Telegram bot: aria2 management, torrent sites crawling, media organization with mvodb and Plex, etc.
+
+## Usage
+
+- [Overview](<https://pawamoy.github.io/pawabot/0.2.2/index.md>)
+
+## API
+
+- [API reference](<https://pawamoy.github.io/pawabot/0.2.2/reference/api/index.md>)
